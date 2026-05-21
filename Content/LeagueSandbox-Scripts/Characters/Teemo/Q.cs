@@ -9,7 +9,7 @@ using LeagueSandbox.GameServer.GameObjects.SpellNS.Missile;
 
 namespace Spells
 {
-    public class BlindingDart : ISpellScript
+    public class TeemoBlindingDart : ISpellScript
     {
         public SpellScriptMetadata ScriptMetadata { get; private set; } = new SpellScriptMetadata()
         {

@@ -39,19 +39,9 @@ namespace Spells
             if (_target == null)
                 return;
 
-            // DASH até o target
-            ForceMovement(
-                _owner,
-                DASH_ANIMATION,
-                _target.Position,
-                DASH_SPEED,
-                0,
-                0,
-                0,
-                false
-            );
-
-            // aplica dano com pequeno delay (simula chegada)
+            // DASH until target
+            ForceMovement(_owner, DASH_ANIMATION, _target.Position, DASH_SPEED, 0, 0, 0, false);
+            // Applies the damage with a small delay (simulates arrival)
             ApplyDamage();
         }
 
@@ -65,15 +55,9 @@ namespace Spells
 
             float damage = baseDamage + apScaling;
 
-            _target.TakeDamage(
-                _owner,
-                damage,
-                DamageType.DAMAGE_TYPE_MAGICAL,
-                DamageSource.DAMAGE_SOURCE_SPELL,
-                false
-            );
+            _target.TakeDamage(_owner, damage, DamageType.DAMAGE_TYPE_MAGICAL, DamageSource.DAMAGE_SOURCE_SPELL, false);
 
-            // aplica auto attack (on-hit effects)
+            // applies auto attack (on-hit effects)
             _owner.AutoAttackHit(_target);
         }
     }
