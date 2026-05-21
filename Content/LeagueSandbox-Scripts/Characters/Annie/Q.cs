@@ -44,7 +44,6 @@ namespace Spells
             _logger.Info("Damage: " + damage);
             _logger.Info("AP: " + ap);
             _logger.Info("Spell Level: " + spell.CastInfo.SpellLevel);
-            _logger.Info("Spell Level 2: " + spell.CastInfo.Spe);
             _logger.Info("Owner.AbilityPower: " + owner.Stats.AbilityPower.Total);
             _logger.Info("SpellData.MagicDamageCoefficient: " + spell.SpellData.MagicDamageCoefficient);
 
