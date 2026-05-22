@@ -1,4 +1,5 @@
 using GameServerCore.Enums;
+using static LeagueSandbox.GameServer.API.ApiFunctionManager;
 using GameServerCore.Scripting.CSharp;
 using LeagueSandbox.GameServer.Scripting.CSharp;
 using LeagueSandbox.GameServer.GameObjects;
@@ -18,5 +19,18 @@ namespace Buffs
         };
 
         public StatsModifier StatsModifier { get; private set; }
+
+        Particle silence;
+
+        public void OnActivate(AttackableUnit unit, Buff buff, Spell ownerSpell)
+        {
+            buff.SetStatusEffect(StatusFlags.Silenced, true);
+            silence = AddParticleTarget(ownerSpell.CastInfo.Owner, unit, "LOC_Silence", unit, buff.Duration, bone: "head");
+        }
+
+        public void OnDeactivate(AttackableUnit unit, Buff buff, Spell ownerSpell)
+        {
+            RemoveParticle(silence);
+        }
     }
 }
