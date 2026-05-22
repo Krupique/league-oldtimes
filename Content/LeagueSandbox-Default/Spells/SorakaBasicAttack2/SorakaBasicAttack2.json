@@ -168,7 +168,7 @@
             "StartCooldown": 0,
             "SubjectToGlobalCooldown": 1,
             "TargettingType": 1,
-            "TextFlags": "AffectEnemies | AffectBuildings",
+            "TextFlags": "AffectEnemies | AffectFriends | AffectNeutral | AffectBuildings | AffectMinions | AffectHeroes | AffectTurrets | NotAffectSelf",
             "TriggersGlobalCooldown": 1,
             "UseAnimatorFramerate": "0",
             "Version": 1,
