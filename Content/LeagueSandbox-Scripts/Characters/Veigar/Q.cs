@@ -43,7 +43,6 @@ namespace Spells
             var damage = 10 + spell.CastInfo.SpellLevel * 20 + ap;
 
             _logger.Info("######## VEIGAR Q ########");
-            _logger.Info("Target: " + target.IsDead);
             _logger.Info("Damage: " + damage);
             _logger.Info("AP: " + ap);
             _logger.Info("Spell Level: " + spell.CastInfo.SpellLevel);
@@ -57,10 +56,22 @@ namespace Spells
             AddParticleTarget(owner, target, "Veigar_Base_Q_Tar", target);
 
             _logger.Info("Target: " + target.IsDead);
+            _logger.Info("CharData: " + target.CharData.UnitTags);
+            _logger.Info("CharData: " + target.CharData.IsUseable);
+            _logger.Info("Stats: " + target.Stats.IsInvulnerable);
+
             if (target.IsDead)
             {
-                StatsModifier.AbilityPower.FlatBonus += 2;
+                StatsModifier.AbilityPower.FlatBonus = 2;
                 owner.AddStatModifier(StatsModifier);
+            }
+            else
+            {
+                AddBuff("Silence", 5f, 1, spell, target, owner);
+                //AddBuff("Silence", 5f, 1, spell, owner, owner);
+                //AddBuff("Stun", 5f, 1, spell, owner, owner);
+                //AddBuff("Fear", 5f, 1, spell, owner, owner);
+                AddBuff("Invulnerable", 5f, 1, spell, owner, owner);
             }
         }
 
